@@ -1,0 +1,1115 @@
+import React, { useState, useEffect } from 'react';
+import { motion, useReducedMotion, AnimatePresence } from 'framer-motion';
+import { Calendar, Heart, Award, Users, Phone, Mail, MapPin, Menu, X, CheckCircle, Star, BookOpen, Sparkles, ChevronRight, Target, Zap, Shield, TrendingUp, Baby, Home } from 'lucide-react';
+
+const StellaWebsite = () => {
+  const [currentPage, setCurrentPage] = useState('home');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [formSubmitted, setFormSubmitted] = useState(false);
+  const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
+  const shouldReduceMotion = useReducedMotion();
+
+  const fadeInUp = shouldReduceMotion ? {} : {
+    initial: { opacity: 0, y: 20 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }
+  };
+
+  const staggerChildren = shouldReduceMotion ? {} : {
+    animate: { transition: { staggerChildren: 0.12 } }
+  };
+
+  const navigation = [
+    { name: 'Home', id: 'home' },
+    { name: 'About', id: 'about' },
+    { name: 'Services', id: 'services' },
+    { name: 'Success Stories', id: 'testimonials' },
+    { name: 'Why Early Intervention', id: 'why' },
+    { name: 'Contact', id: 'contact' }
+  ];
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setFormSubmitted(true);
+    setTimeout(() => setFormSubmitted(false), 5000);
+  };
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [currentPage]);
+
+  const Header = () => (
+    <motion.header 
+      className="sticky top-0 z-50 bg-white/98 backdrop-blur-xl shadow-sm border-b border-emerald-100"
+      initial={{ y: -100 }}
+      animate={{ y: 0 }}
+      transition={{ duration: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center py-5">
+          <motion.button
+            onClick={() => setCurrentPage('home')}
+            className="flex items-center gap-3 group"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+          >
+            <div className="relative">
+              <div className="w-12 h-12 bg-gradient-to-br from-emerald-400 via-emerald-500 to-emerald-600 rounded-2xl flex items-center justify-center shadow-lg transform group-hover:rotate-6 transition-transform">
+                <Heart className="w-7 h-7 text-white" fill="white" />
+              </div>
+              <div className="absolute -top-1 -right-1 w-4 h-4 bg-pink-400 rounded-full animate-pulse"></div>
+            </div>
+            <div className="hidden sm:block text-left">
+              <h1 className="text-xl font-bold text-gray-900 tracking-tight">Stella Amoako</h1>
+              <p className="text-xs text-emerald-600 font-medium">Developmental Specialist</p>
+            </div>
+          </motion.button>
+
+          <nav className="hidden lg:flex gap-8">
+            {navigation.map(item => (
+              <button
+                key={item.id}
+                onClick={() => setCurrentPage(item.id)}
+                className={`text-sm font-semibold transition-all relative group ${
+                  currentPage === item.id 
+                    ? 'text-emerald-600' 
+                    : 'text-gray-600 hover:text-emerald-600'
+                }`}
+              >
+                {item.name}
+                <span className={`absolute -bottom-1 left-0 right-0 h-0.5 bg-emerald-600 transform origin-left transition-transform ${
+                  currentPage === item.id ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                }`}></span>
+              </button>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-3">
+            <motion.button
+              whileHover={{ y: -2, boxShadow: '0 10px 25px rgba(5, 150, 105, 0.25)' }}
+              whileTap={{ scale: 0.96 }}
+              onClick={() => setCurrentPage('contact')}
+              className="hidden sm:flex items-center gap-2 bg-gradient-to-r from-emerald-600 to-emerald-500 text-white px-6 py-3 rounded-xl text-sm font-bold shadow-lg hover:from-emerald-700 hover:to-emerald-600 transition-all"
+            >
+              <Calendar className="w-4 h-4" />
+              Book Now 📅
+            </motion.button>
+            
+            <button
+              className="lg:hidden p-2.5 hover:bg-emerald-50 rounded-lg transition-colors"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            >
+              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
+        </div>
+
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              className="lg:hidden border-t border-emerald-100 py-4"
+            >
+              {navigation.map(item => (
+                <button
+                  key={item.id}
+                  onClick={() => setCurrentPage(item.id)}
+                  className={`block w-full text-left px-4 py-3 rounded-lg transition-colors ${
+                    currentPage === item.id 
+                      ? 'text-emerald-600 bg-emerald-50 font-semibold' 
+                      : 'text-gray-600 hover:bg-emerald-50'
+                  }`}
+                >
+                  {item.name}
+                </button>
+              ))}
+              <button
+                onClick={() => setCurrentPage('contact')}
+                className="w-full mt-3 flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-600 to-emerald-500 text-white px-6 py-3 rounded-xl text-sm font-bold shadow-lg"
+              >
+                <Calendar className="w-4 h-4" />
+                Book Now 📅
+              </button>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </motion.header>
+  );
+
+  const HomePage = () => (
+    <div className="min-h-screen">
+      {/* Hero Section */}
+      <section className="relative bg-gradient-to-br from-emerald-50 via-blue-50 to-purple-50 py-24 px-4 overflow-hidden">
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute top-20 right-20 w-96 h-96 bg-emerald-300 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-pulse"></div>
+          <div className="absolute bottom-20 left-20 w-96 h-96 bg-blue-300 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-pulse" style={{animationDelay: '2s'}}></div>
+          <div className="absolute top-1/2 left-1/2 w-96 h-96 bg-purple-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse" style={{animationDelay: '4s'}}></div>
+        </div>
+
+        <motion.div 
+          className="max-w-7xl mx-auto relative z-10"
+          {...fadeInUp}
+        >
+          <motion.div 
+            className="inline-block mb-6"
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.2 }}
+          >
+            <div className="bg-white/80 backdrop-blur-sm border-2 border-emerald-200 px-5 py-3 rounded-full inline-flex items-center gap-3 shadow-lg">
+              <Sparkles className="w-5 h-5 text-emerald-600" />
+              <span className="text-emerald-700 text-sm font-bold">Now Serving Ghana • Virtual & In Person Sessions</span>
+            </div>
+          </motion.div>
+
+          <motion.h1 
+            className="text-5xl sm:text-6xl lg:text-7xl font-black text-gray-900 mb-8 leading-tight"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3 }}
+          >
+            Helping Young Children with<br />
+            <span className="bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-500 bg-clip-text text-transparent">
+              Developmental Delays Thrive
+            </span>
+          </motion.h1>
+
+          <motion.p 
+            className="text-xl sm:text-2xl text-gray-700 mb-10 max-w-3xl leading-relaxed"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4 }}
+          >
+            With over a decade of experience, Stella Amoako provides early intervention therapy, 
+            educational resources, and family support services that make a real difference.
+          </motion.p>
+
+          <motion.div 
+            className="flex flex-wrap gap-5"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5 }}
+          >
+            <motion.button
+              whileHover={{ y: -4, boxShadow: '0 20px 40px rgba(5, 150, 105, 0.3)' }}
+              whileTap={{ scale: 0.96 }}
+              onClick={() => setCurrentPage('contact')}
+              className="bg-gradient-to-r from-emerald-600 to-emerald-500 text-white px-10 py-5 rounded-2xl text-xl font-bold shadow-2xl hover:from-emerald-700 hover:to-emerald-600 transition-all inline-flex items-center gap-3"
+            >
+              <Calendar className="w-6 h-6" />
+              Schedule Your Consultation 📅
+            </motion.button>
+            
+            <motion.button
+              whileHover={{ y: -4, boxShadow: '0 20px 40px rgba(5, 150, 105, 0.15)' }}
+              whileTap={{ scale: 0.96 }}
+              onClick={() => setCurrentPage('services')}
+              className="bg-white text-emerald-600 px-10 py-5 rounded-2xl text-xl font-bold shadow-xl hover:shadow-2xl transition-all border-3 border-emerald-600 inline-flex items-center gap-3"
+            >
+              Explore Services
+              <ChevronRight className="w-6 h-6" />
+            </motion.button>
+          </motion.div>
+
+          <motion.div
+            className="mt-16 flex flex-wrap items-center gap-8"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.7 }}
+          >
+            <div className="flex items-center gap-3">
+              <div className="flex -space-x-3">
+                {[1, 2, 3, 4].map(i => (
+                  <div key={i} className="w-12 h-12 rounded-full bg-gradient-to-br from-emerald-400 to-blue-500 border-4 border-white shadow-lg"></div>
+                ))}
+              </div>
+              <div>
+                <div className="flex gap-1 mb-1">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                  ))}
+                </div>
+                <p className="text-sm text-gray-600 font-medium">Trusted by 100+ families</p>
+              </div>
+            </div>
+          </motion.div>
+        </motion.div>
+      </section>
+
+      {/* Impact Stats */}
+      <section className="py-20 px-4 bg-white">
+        <motion.div 
+          className="max-w-7xl mx-auto"
+          initial="initial"
+          whileInView="animate"
+          viewport={{ once: true }}
+          variants={staggerChildren}
+        >
+          <div className="grid md:grid-cols-4 gap-8">
+            {[
+              { icon: Award, number: '10+', label: 'Years Experience', color: 'from-emerald-500 to-teal-500' },
+              { icon: Users, number: '100+', label: 'Families Helped', color: 'from-blue-500 to-indigo-500' },
+              { icon: Target, number: '95%', label: 'Success Rate', color: 'from-purple-500 to-pink-500' },
+              { icon: Heart, number: '100%', label: 'Dedication', color: 'from-rose-500 to-red-500' }
+            ].map((stat, i) => (
+              <motion.div
+                key={i}
+                {...fadeInUp}
+                className="text-center group"
+              >
+                <div className={`w-20 h-20 mx-auto mb-4 bg-gradient-to-br ${stat.color} rounded-2xl flex items-center justify-center shadow-xl transform group-hover:scale-110 group-hover:rotate-6 transition-all`}>
+                  <stat.icon className="w-10 h-10 text-white" />
+                </div>
+                <h3 className="text-4xl font-black text-gray-900 mb-2">{stat.number}</h3>
+                <p className="text-gray-600 font-semibold">{stat.label}</p>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+      </section>
+
+      {/* Core Values */}
+      <section className="py-20 px-4 bg-gradient-to-br from-gray-50 to-emerald-50">
+        <motion.div 
+          className="max-w-7xl mx-auto"
+          initial="initial"
+          whileInView="animate"
+          viewport={{ once: true }}
+          variants={staggerChildren}
+        >
+          <motion.div className="text-center mb-16" {...fadeInUp}>
+            <h2 className="text-4xl sm:text-5xl font-black text-gray-900 mb-6">
+              Every Child Deserves the Best Start
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+              Early intervention creates lasting positive impacts on development and future success
+            </p>
+          </motion.div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {[
+              { 
+                icon: Heart, 
+                title: 'Compassionate Care', 
+                desc: 'Patient, loving support tailored to each child\'s unique needs and strengths',
+                gradient: 'from-rose-500 to-pink-500'
+              },
+              { 
+                icon: TrendingUp, 
+                title: 'Proven Results', 
+                desc: 'Over a decade of helping children reach milestones and exceed expectations',
+                gradient: 'from-emerald-500 to-teal-500'
+              },
+              { 
+                icon: Users, 
+                title: 'Family Partnership', 
+                desc: 'Collaborative approach with families and schools for consistent support',
+                gradient: 'from-blue-500 to-indigo-500'
+              }
+            ].map((item, i) => (
+              <motion.div
+                key={i}
+                {...fadeInUp}
+                className="group relative"
+              >
+                <div className="absolute inset-0 bg-gradient-to-br from-emerald-100 to-blue-100 rounded-3xl transform group-hover:scale-105 transition-transform"></div>
+                <div className="relative bg-white/80 backdrop-blur-sm p-10 rounded-3xl shadow-xl hover:shadow-2xl transition-all border border-emerald-100">
+                  <div className={`w-16 h-16 bg-gradient-to-br ${item.gradient} rounded-2xl flex items-center justify-center mb-6 shadow-lg transform group-hover:rotate-6 transition-transform`}>
+                    <item.icon className="w-9 h-9 text-white" />
+                  </div>
+                  <h3 className="text-2xl font-black text-gray-900 mb-4">{item.title}</h3>
+                  <p className="text-gray-600 leading-relaxed text-lg">{item.desc}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+      </section>
+
+      {/* Featured Testimonial */}
+      <section className="py-20 px-4 bg-gradient-to-br from-emerald-600 to-teal-600">
+        <motion.div 
+          className="max-w-5xl mx-auto"
+          initial="initial"
+          whileInView="animate"
+          viewport={{ once: true }}
+          {...fadeInUp}
+        >
+          <div className="bg-white rounded-3xl shadow-2xl p-10 sm:p-16">
+            <div className="flex gap-2 mb-6">
+              {[...Array(5)].map((_, i) => (
+                <Star key={i} className="w-8 h-8 fill-yellow-400 text-yellow-400" />
+              ))}
+            </div>
+            <blockquote className="text-2xl sm:text-3xl text-gray-900 mb-8 leading-relaxed font-medium">
+              "The program was a blessing. My child made amazing strides and reached goals we thought were out of reach. 
+              Stella is loving, caring, very patient and 100% invested in his growth. My family will forever be grateful."
+            </blockquote>
+            <div className="flex items-center gap-4">
+              <div className="w-16 h-16 bg-gradient-to-br from-emerald-400 to-blue-500 rounded-full"></div>
+              <div>
+                <p className="text-emerald-600 font-black text-lg">Lorraine</p>
+                <p className="text-gray-500">Parent</p>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 px-4 bg-white">
+        <motion.div
+          className="max-w-4xl mx-auto text-center"
+          initial="initial"
+          whileInView="animate"
+          viewport={{ once: true }}
+          {...fadeInUp}
+        >
+          <h2 className="text-4xl sm:text-5xl font-black text-gray-900 mb-6">
+            Ready to Get Started?
+          </h2>
+          <p className="text-xl text-gray-600 mb-10 leading-relaxed">
+            Take the first step toward helping your child reach their full potential
+          </p>
+          <motion.button
+            whileHover={{ y: -4, boxShadow: '0 20px 40px rgba(5, 150, 105, 0.3)' }}
+            whileTap={{ scale: 0.96 }}
+            onClick={() => setCurrentPage('contact')}
+            className="bg-gradient-to-r from-emerald-600 to-emerald-500 text-white px-12 py-6 rounded-2xl text-2xl font-bold shadow-2xl hover:from-emerald-700 hover:to-emerald-600 transition-all inline-flex items-center gap-3"
+          >
+            <Calendar className="w-7 h-7" />
+            Schedule Your Consultation 📅
+          </motion.button>
+        </motion.div>
+      </section>
+    </div>
+  );
+
+  const AboutPage = () => (
+    <div className="py-20 px-4">
+      <motion.div 
+        className="max-w-6xl mx-auto"
+        initial="initial"
+        whileInView="animate"
+        viewport={{ once: true }}
+        variants={staggerChildren}
+      >
+        <motion.div className="text-center mb-16" {...fadeInUp}>
+          <h1 className="text-5xl sm:text-6xl font-black text-gray-900 mb-6">
+            Meet Stella Amoako
+          </h1>
+          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            A dedicated professional committed to transforming lives through early intervention
+          </p>
+        </motion.div>
+
+        <motion.div className="bg-gradient-to-br from-white to-emerald-50 rounded-3xl shadow-2xl p-10 sm:p-16 mb-12 border border-emerald-100" {...fadeInUp}>
+          <div className="flex flex-col lg:flex-row gap-12 items-center">
+            <div className="w-72 h-72 bg-gradient-to-br from-emerald-400 via-blue-500 to-purple-500 rounded-3xl flex items-center justify-center flex-shrink-0 shadow-2xl transform hover:scale-105 transition-transform">
+              <Heart className="w-32 h-32 text-white" fill="white" />
+            </div>
+            <div className="flex-1">
+              <h2 className="text-3xl font-black text-gray-900 mb-6">Passionate About Early Intervention</h2>
+              <p className="text-gray-700 mb-6 leading-relaxed text-lg">
+                With over a decade of experience in developmental intervention, Stella Amoako has helped 
+                countless families support their children in reaching important developmental milestones. 
+                Her work has transformed the lives of children facing various developmental challenges.
+              </p>
+              <p className="text-gray-700 leading-relaxed text-lg">
+                Her approach combines evidence based therapeutic techniques with genuine compassion, 
+                creating a supportive environment where children can thrive and families feel empowered 
+                to continue the progress at home.
+              </p>
+            </div>
+          </div>
+        </motion.div>
+
+        <div className="grid lg:grid-cols-2 gap-8 mb-12">
+          <motion.div className="bg-gradient-to-br from-emerald-500 to-teal-500 p-10 rounded-3xl shadow-xl text-white" {...fadeInUp}>
+            <div className="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mb-6">
+              <Target className="w-9 h-9 text-white" />
+            </div>
+            <h3 className="text-2xl font-black mb-4">Philosophy</h3>
+            <p className="text-emerald-50 leading-relaxed text-lg">
+              Every child has unique strengths and potential. Through patient, individualized support 
+              and family collaboration, we can help children overcome developmental challenges and reach their full potential.
+            </p>
+          </motion.div>
+
+          <motion.div className="bg-gradient-to-br from-blue-500 to-indigo-500 p-10 rounded-3xl shadow-xl text-white" {...fadeInUp}>
+            <div className="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mb-6">
+              <Award className="w-9 h-9 text-white" />
+            </div>
+            <h3 className="text-2xl font-black mb-4">Experience</h3>
+            <p className="text-blue-50 leading-relaxed text-lg">
+              10+ years working with children with developmental delays, autism spectrum disorders, 
+              speech delays, and motor skill challenges. Now proudly expanding services to Ghana.
+            </p>
+          </motion.div>
+        </div>
+
+        <motion.div className="grid md:grid-cols-3 gap-6" {...fadeInUp}>
+          {[
+            { icon: Baby, title: 'Child Focused', desc: 'Every strategy is tailored to the individual child' },
+            { icon: Shield, title: 'Evidence Based', desc: 'Using proven therapeutic approaches' },
+            { icon: HomeIcon, title: 'Family Centered', desc: 'Empowering families with tools and knowledge' }
+          ].map((item, i) => (
+            <div key={i} className="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow border border-gray-100">
+              <div className="w-14 h-14 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-xl flex items-center justify-center mb-4">
+                <item.icon className="w-7 h-7 text-white" />
+              </div>
+              <h4 className="text-xl font-bold text-gray-900 mb-3">{item.title}</h4>
+              <p className="text-gray-600 leading-relaxed">{item.desc}</p>
+            </div>
+          ))}
+        </motion.div>
+      </motion.div>
+    </div>
+  );
+
+  const ServicesPage = () => {
+    const services = [
+      {
+        title: 'Therapy Services',
+        icon: Heart,
+        description: 'Individualized intervention programs tailored to each child\'s unique needs and goals',
+        benefits: [
+          'Speech and language development support',
+          'Fine and gross motor skills improvement',
+          'Social and emotional growth strategies',
+          'Cognitive development activities'
+        ],
+        forWhom: 'Children with developmental delays, autism spectrum disorders, speech delays, or other developmental challenges',
+        gradient: 'from-rose-500 to-pink-500'
+      },
+      {
+        title: 'Educational Resources',
+        icon: BookOpen,
+        description: 'Carefully curated toys and materials that support developmental growth through play',
+        benefits: [
+          'Age appropriate learning tools',
+          'Sensory development aids',
+          'Motor skill building activities',
+          'Complete parent guidance included'
+        ],
+        forWhom: 'Families looking to support their child\'s development at home with professional guidance',
+        gradient: 'from-emerald-500 to-teal-500'
+      },
+      {
+        title: 'Family & School Support',
+        icon: Users,
+        description: 'Collaborative support creating consistent developmental strategies across all environments',
+        benefits: [
+          'Comprehensive parent training and coaching',
+          'Professional school consultation',
+          'Detailed progress monitoring and reporting',
+          'Customized strategy development'
+        ],
+        forWhom: 'Parents, caregivers, educators, and school administrators committed to child success',
+        gradient: 'from-blue-500 to-indigo-500'
+      }
+    ];
+
+    return (
+      <div className="py-20 px-4">
+        <motion.div 
+          className="max-w-7xl mx-auto"
+          initial="initial"
+          whileInView="animate"
+          viewport={{ once: true }}
+          variants={staggerChildren}
+        >
+          <motion.div className="text-center mb-16" {...fadeInUp}>
+            <h1 className="text-5xl sm:text-6xl font-black text-gray-900 mb-6">Our Services</h1>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+              Comprehensive support for children and families on their developmental journey
+            </p>
+          </motion.div>
+
+          <div className="space-y-10">
+            {services.map((service, i) => (
+              <motion.div
+                key={i}
+                {...fadeInUp}
+                className="group relative"
+              >
+                <div className="absolute inset-0 bg-gradient-to-br from-emerald-100 to-blue-100 rounded-3xl transform group-hover:scale-[1.02] transition-transform"></div>
+                <div className="relative bg-white/90 backdrop-blur-sm rounded-3xl shadow-xl hover:shadow-2xl transition-all p-10 border border-emerald-100">
+                  <div className="flex flex-col lg:flex-row gap-8">
+                    <div className="flex-shrink-0">
+                      <div className={`w-20 h-20 bg-gradient-to-br ${service.gradient} rounded-2xl flex items-center justify-center shadow-lg transform group-hover:rotate-6 group-hover:scale-110 transition-all`}>
+                        <service.icon className="w-11 h-11 text-white" />
+                      </div>
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="text-3xl font-black text-gray-900 mb-4">{service.title}</h3>
+                      <p className="text-gray-700 mb-6 text-lg leading-relaxed">{service.description}</p>
+                      
+                      <div className="mb-6">
+                        <h4 className="font-bold text-gray-900 mb-4 text-lg">What You'll Get:</h4>
+                        <div className="grid sm:grid-cols-2 gap-3">
+                          {service.benefits.map((benefit, j) => (
+                            <div key={j} className="flex items-start gap-3">
+                              <CheckCircle className="w-6 h-6 text-emerald-600 flex-shrink-0 mt-0.5" />
+                              <span className="text-gray-700 leading-relaxed">{benefit}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                      
+                      <div className="bg-gradient-to-r from-emerald-50 to-blue-50 p-6 rounded-2xl border border-emerald-200">
+                        <p className="text-gray-900 leading-relaxed">
+                          <span className="font-black text-emerald-600">Perfect for:</span> {service.forWhom}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          <motion.div 
+            className="mt-16 text-center bg-gradient-to-br from-emerald-600 to-teal-600 rounded-3xl p-12 shadow-2xl"
+            {...fadeInUp}
+          >
+            <h3 className="text-3xl font-black text-white mb-4">Ready to Begin Your Journey?</h3>
+            <p className="text-emerald-50 mb-8 text-xl">Let's work together to help your child thrive</p>
+            <motion.button
+              whileHover={{ y: -4, boxShadow: '0 20px 40px rgba(0, 0, 0, 0.3)' }}
+              whileTap={{ scale: 0.96 }}
+              onClick={() => setCurrentPage('contact')}
+              className="bg-white text-emerald-600 px-10 py-5 rounded-2xl text-xl font-black shadow-xl hover:shadow-2xl transition-all inline-flex items-center gap-3"
+            >
+              <Calendar className="w-6 h-6" />
+              Schedule Your Consultation 📅
+            </motion.button>
+          </motion.div>
+        </motion.div>
+      </div>
+    );
+  };
+
+  const TestimonialsPage = () => {
+    const testimonials = [
+      {
+        quote: "The program was a blessing. My child made amazing strides and reached goals we thought were out of reach. Stella is loving, caring, very patient and 100% invested in his growth. My family will forever be grateful.",
+        author: "Lorraine",
+        role: "Parent",
+        rating: 5
+      },
+      {
+        quote: "Stella's expertise and genuine care made all the difference for our family. She provided not just therapy for our child, but support and guidance for us as parents. We saw real progress within the first few weeks.",
+        author: "Parent of 4 Year Old",
+        role: "Parent",
+        rating: 5
+      },
+      {
+        quote: "We saw improvements within weeks. The educational toys and strategies Stella provided helped us continue the progress at home. Our child is now thriving in school and we couldn't be happier.",
+        author: "Parent of 3 Year Old",
+        role: "Parent",
+        rating: 5
+      },
+      {
+        quote: "Working with Stella transformed our approach to supporting our students. Her consultation services gave our staff the tools and confidence to create inclusive learning environments.",
+        author: "School Administrator",
+        role: "Education Professional",
+        rating: 5
+      },
+      {
+        quote: "The patience and dedication Stella shows is remarkable. She celebrates every small victory and makes both children and parents feel supported throughout the entire journey.",
+        author: "Parent of 5 Year Old",
+        role: "Parent",
+        rating: 5
+      },
+      {
+        quote: "As a first time parent, I was overwhelmed. Stella's guidance helped me understand my child's needs and gave me practical strategies I could use every day. Life changing experience.",
+        author: "New Parent",
+        role: "Parent",
+        rating: 5
+      }
+    ];
+
+    return (
+      <div className="py-20 px-4">
+        <motion.div 
+          className="max-w-7xl mx-auto"
+          initial="initial"
+          whileInView="animate"
+          viewport={{ once: true }}
+          variants={staggerChildren}
+        >
+          <motion.div className="text-center mb-16" {...fadeInUp}>
+            <h1 className="text-5xl sm:text-6xl font-black text-gray-900 mb-6">Success Stories</h1>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+              Real stories from families we've had the privilege to support on their journey
+            </p>
+          </motion.div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {testimonials.map((testimonial, i) => (
+              <motion.div
+                key={i}
+                {...fadeInUp}
+                className="group relative"
+              >
+                <div className="absolute inset-0 bg-gradient-to-br from-emerald-100 to-blue-100 rounded-3xl transform group-hover:scale-105 transition-transform"></div>
+                <div className="relative bg-white/90 backdrop-blur-sm rounded-3xl shadow-xl hover:shadow-2xl transition-all p-8 border border-emerald-100 h-full flex flex-col">
+                  <div className="flex gap-1 mb-5">
+                    {[...Array(testimonial.rating)].map((_, j) => (
+                      <Star key={j} className="w-6 h-6 fill-yellow-400 text-yellow-400" />
+                    ))}
+                  </div>
+                  <blockquote className="text-gray-700 mb-6 leading-relaxed flex-grow text-lg">
+                    "{testimonial.quote}"
+                  </blockquote>
+                  <div className="flex items-center gap-3 pt-4 border-t border-emerald-100">
+                    <div className="w-12 h-12 bg-gradient-to-br from-emerald-400 to-blue-500 rounded-full flex-shrink-0"></div>
+                    <div>
+                      <p className="text-emerald-600 font-black">{testimonial.author}</p>
+                      <p className="text-gray-500 text-sm">{testimonial.role}</p>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          <motion.div 
+            className="mt-16 bg-gradient-to-br from-emerald-50 to-blue-50 rounded-3xl p-12 text-center border-2 border-emerald-200"
+            {...fadeInUp}
+          >
+            <h3 className="text-3xl font-black text-gray-900 mb-4">Ready to Start Your Success Story?</h3>
+            <p className="text-gray-700 mb-8 text-xl leading-relaxed max-w-2xl mx-auto">
+              Join the families who have found success and transformation through our programs
+            </p>
+            <motion.button
+              whileHover={{ y: -4, boxShadow: '0 20px 40px rgba(5, 150, 105, 0.3)' }}
+              whileTap={{ scale: 0.96 }}
+              onClick={() => setCurrentPage('contact')}
+              className="bg-gradient-to-r from-emerald-600 to-emerald-500 text-white px-10 py-5 rounded-2xl text-xl font-black shadow-xl hover:from-emerald-700 hover:to-emerald-600 transition-all inline-flex items-center gap-3"
+            >
+              <Calendar className="w-6 h-6" />
+              Schedule Your Consultation 📅
+            </motion.button>
+          </motion.div>
+        </motion.div>
+      </div>
+    );
+  };
+
+  const WhyPage = () => (
+    <div className="py-20 px-4">
+      <motion.div 
+        className="max-w-6xl mx-auto"
+        initial="initial"
+        whileInView="animate"
+        viewport={{ once: true }}
+        variants={staggerChildren}
+      >
+        <motion.div className="text-center mb-16" {...fadeInUp}>
+          <h1 className="text-5xl sm:text-6xl font-black text-gray-900 mb-6">
+            Why Early Intervention Matters
+          </h1>
+          <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            Understanding the critical importance of addressing developmental delays early
+          </p>
+        </motion.div>
+
+        <motion.div className="bg-gradient-to-br from-white to-emerald-50 rounded-3xl shadow-2xl p-10 sm:p-16 mb-12 border border-emerald-100" {...fadeInUp}>
+          <div className="flex items-start gap-6 mb-8">
+            <div className="w-16 h-16 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg">
+              <Zap className="w-9 h-9 text-white" />
+            </div>
+            <div>
+              <h2 className="text-3xl font-black text-gray-900 mb-4">The Early Years Are Critical</h2>
+              <p className="text-gray-700 mb-4 leading-relaxed text-lg">
+                The first five years of a child's life are when the brain develops most rapidly. During this period, 
+                children form over one million neural connections every second. Early intervention takes advantage of 
+                this critical window of brain plasticity.
+              </p>
+              <p className="text-gray-700 leading-relaxed text-lg">
+                Research consistently shows that children who receive early intervention services make significantly 
+                greater progress than those who start later. The earlier we can identify and address developmental 
+                delays, the better the long term outcomes for the child and family.
+              </p>
+            </div>
+          </div>
+        </motion.div>
+
+        <motion.div className="grid md:grid-cols-2 gap-8 mb-12" {...fadeInUp}>
+          {[
+            {
+              icon: TrendingUp,
+              title: 'Better Outcomes',
+              desc: 'Children who receive early intervention show dramatically improved cognitive, social, and emotional development compared to delayed intervention',
+              gradient: 'from-emerald-500 to-teal-500'
+            },
+            {
+              icon: Shield,
+              title: 'Reduced Need for Services',
+              desc: 'Early support often significantly reduces or eliminates the need for more intensive and costly services later in childhood and adulthood',
+              gradient: 'from-blue-500 to-indigo-500'
+            },
+            {
+              icon: Users,
+              title: 'Family Empowerment',
+              desc: 'Families learn effective strategies to support their child\'s development every day, creating lasting positive impacts at home',
+              gradient: 'from-purple-500 to-pink-500'
+            },
+            {
+              icon: Award,
+              title: 'School Readiness',
+              desc: 'Children are better prepared for academic and social success in school settings, leading to improved educational outcomes',
+              gradient: 'from-rose-500 to-red-500'
+            }
+          ].map((item, i) => (
+            <div key={i} className="group relative">
+              <div className="absolute inset-0 bg-gradient-to-br from-emerald-100 to-blue-100 rounded-3xl transform group-hover:scale-105 transition-transform"></div>
+              <div className="relative bg-white/90 backdrop-blur-sm p-8 rounded-3xl shadow-lg hover:shadow-xl transition-all border border-emerald-100">
+                <div className={`w-16 h-16 bg-gradient-to-br ${item.gradient} rounded-2xl flex items-center justify-center mb-5 shadow-lg transform group-hover:rotate-6 transition-transform`}>
+                  <item.icon className="w-8 h-8 text-white" />
+                </div>
+                <h3 className="text-2xl font-black text-gray-900 mb-3">{item.title}</h3>
+                <p className="text-gray-700 leading-relaxed text-lg">{item.desc}</p>
+              </div>
+            </div>
+          ))}
+        </motion.div>
+
+        <motion.div className="grid lg:grid-cols-2 gap-8 mb-12" {...fadeInUp}>
+          <div className="bg-white rounded-3xl p-10 shadow-xl border border-emerald-100">
+            <h3 className="text-2xl font-black text-gray-900 mb-6">Warning Signs to Watch For</h3>
+            <ul className="space-y-4">
+              {[
+                'Delayed speech or language skills',
+                'Difficulty with motor coordination',
+                'Challenges with social interaction',
+                'Limited eye contact or engagement',
+                'Repetitive behaviors or movements',
+                'Sensory sensitivities or aversions'
+              ].map((sign, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <div className="w-6 h-6 bg-emerald-500 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <CheckCircle className="w-4 h-4 text-white" />
+                  </div>
+                  <span className="text-gray-700 text-lg">{sign}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="bg-gradient-to-br from-emerald-500 to-teal-500 rounded-3xl p-10 shadow-xl text-white">
+            <h3 className="text-2xl font-black mb-6">The Research Says</h3>
+            <div className="space-y-6">
+              <div className="bg-white/20 backdrop-blur-sm rounded-2xl p-6">
+                <p className="text-4xl font-black mb-2">70%</p>
+                <p className="text-emerald-50">Higher success rate with early intervention before age 3</p>
+              </div>
+              <div className="bg-white/20 backdrop-blur-sm rounded-2xl p-6">
+                <p className="text-4xl font-black mb-2">5x</p>
+                <p className="text-emerald-50">More neural connections formed in early childhood than any other time</p>
+              </div>
+              <div className="bg-white/20 backdrop-blur-sm rounded-2xl p-6">
+                <p className="text-4xl font-black mb-2">90%</p>
+                <p className="text-emerald-50">Of brain development occurs before age 5</p>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
+        <motion.div 
+          className="bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-3xl p-12 text-center shadow-2xl"
+          {...fadeInUp}
+        >
+          <h3 className="text-4xl font-black mb-6">Don't Wait • Act Now</h3>
+          <p className="text-emerald-50 mb-8 text-xl leading-relaxed max-w-3xl mx-auto">
+            If you have concerns about your child's development, trust your instincts. 
+            Early evaluation and intervention can make all the difference in your child's future.
+          </p>
+          <motion.button
+            whileHover={{ scale: 1.05, boxShadow: '0 20px 40px rgba(0, 0, 0, 0.3)' }}
+            whileTap={{ scale: 0.96 }}
+            onClick={() => setCurrentPage('contact')}
+            className="bg-white text-emerald-600 px-12 py-6 rounded-2xl text-2xl font-black shadow-2xl hover:shadow-3xl transition-all inline-flex items-center gap-3"
+          >
+            <Calendar className="w-7 h-7" />
+            Schedule an Evaluation 📅
+          </motion.button>
+        </motion.div>
+      </motion.div>
+    </div>
+  );
+
+  const ContactPage = () => (
+    <div className="py-20 px-4">
+      <motion.div 
+        className="max-w-6xl mx-auto"
+        initial="initial"
+        whileInView="animate"
+        viewport={{ once: true }}
+        variants={staggerChildren}
+      >
+        <motion.div className="text-center mb-16" {...fadeInUp}>
+          <h1 className="text-5xl sm:text-6xl font-black text-gray-900 mb-6">Get In Touch</h1>
+          <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            For more information, please contact us. I look forward to working with you!
+          </p>
+        </motion.div>
+
+        <div className="grid lg:grid-cols-2 gap-10">
+          {/* Contact Info */}
+          <motion.div {...fadeInUp}>
+            <div className="bg-gradient-to-br from-emerald-50 to-blue-50 rounded-3xl p-10 h-full border-2 border-emerald-200">
+              <h2 className="text-3xl font-black text-gray-900 mb-8">Contact Information</h2>
+              
+              <div className="space-y-8">
+                <div className="flex items-start gap-5">
+                  <div className="w-16 h-16 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg">
+                    <Phone className="w-8 h-8 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="font-black text-gray-900 mb-2 text-lg">Phone</h3>
+                    <a href="tel:053-027-4063" className="text-emerald-600 hover:text-emerald-700 text-xl font-semibold">
+                      053 027 4063
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-5">
+                  <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-indigo-500 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg">
+                    <Mail className="w-8 h-8 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="font-black text-gray-900 mb-2 text-lg">Email</h3>
+                    <a href="mailto:dwomo28@gmail.com" className="text-emerald-600 hover:text-emerald-700 text-xl font-semibold break-all">
+                      dwomo28@gmail.com
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-5">
+                  <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg">
+                    <MapPin className="w-8 h-8 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="font-black text-gray-900 mb-2 text-lg">Location</h3>
+                    <p className="text-gray-700 text-lg leading-relaxed">
+                      Serving Ghana<br />
+                      Virtual & In Person Sessions Available
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-10 pt-10 border-t-2 border-emerald-200">
+                <h3 className="font-black text-gray-900 mb-6 text-xl">Schedule a Consultation</h3>
+                <motion.button
+                  whileHover={{ y: -3, boxShadow: '0 15px 30px rgba(5, 150, 105, 0.3)' }}
+                  whileTap={{ scale: 0.96 }}
+                  className="w-full bg-gradient-to-r from-emerald-600 to-emerald-500 text-white px-8 py-5 rounded-2xl font-black shadow-xl hover:from-emerald-700 hover:to-emerald-600 transition-all flex items-center justify-center gap-3 text-lg"
+                  onClick={() => window.open('https://calendly.com/your-calendly', '_blank')}
+                >
+                  <Calendar className="w-6 h-6" />
+                  Book via Calendly 📅
+                </motion.button>
+                <p className="text-sm text-gray-600 mt-4 text-center">
+                  Or fill out the form to send us a message
+                </p>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Contact Form */}
+          <motion.div {...fadeInUp}>
+            <form onSubmit={handleSubmit} className="bg-white rounded-3xl shadow-2xl p-10 border border-emerald-100">
+              <h2 className="text-3xl font-black text-gray-900 mb-8">Send Us a Message</h2>
+              
+              <div className="space-y-6">
+                <div>
+                  <label className="block text-sm font-black text-gray-700 mb-3">
+                    Your Name *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={formData.name}
+                    onChange={(e) => setFormData({...formData, name: e.target.value})}
+                    className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-emerald-200 focus:border-emerald-500 outline-none transition text-lg"
+                    placeholder="Enter your name"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-black text-gray-700 mb-3">
+                    Email Address *
+                  </label>
+                  <input
+                    type="email"
+                    required
+                    value={formData.email}
+                    onChange={(e) => setFormData({...formData, email: e.target.value})}
+                    className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-emerald-200 focus:border-emerald-500 outline-none transition text-lg"
+                    placeholder="your@email.com"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-black text-gray-700 mb-3">
+                    Phone Number
+                  </label>
+                  <input
+                    type="tel"
+                    value={formData.phone}
+                    onChange={(e) => setFormData({...formData, phone: e.target.value})}
+                    className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-emerald-200 focus:border-emerald-500 outline-none transition text-lg"
+                    placeholder="Your phone number"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-black text-gray-700 mb-3">
+                    Message *
+                  </label>
+                  <textarea
+                    required
+                    value={formData.message}
+                    onChange={(e) => setFormData({...formData, message: e.target.value})}
+                    rows={6}
+                    className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-emerald-200 focus:border-emerald-500 outline-none transition resize-none text-lg"
+                    placeholder="Tell us about your needs and how we can help..."
+                  />
+                </div>
+
+                <motion.button
+                  type="submit"
+                  whileHover={{ y: -3, boxShadow: '0 15px 30px rgba(5, 150, 105, 0.3)' }}
+                  whileTap={{ scale: 0.96 }}
+                  className="w-full bg-gradient-to-r from-emerald-600 to-emerald-500 text-white px-8 py-5 rounded-2xl font-black shadow-xl hover:from-emerald-700 hover:to-emerald-600 transition-all text-lg"
+                >
+                  Send Message
+                </motion.button>
+              </div>
+
+              <AnimatePresence>
+                {formSubmitted && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    className="mt-6 p-5 bg-emerald-50 border-2 border-emerald-200 rounded-2xl flex items-center gap-4"
+                  >
+                    <CheckCircle className="w-6 h-6 text-emerald-600 flex-shrink-0" />
+                    <p className="text-emerald-800 font-semibold">
+                      Thank you! We'll get back to you soon.
+                    </p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </form>
+          </motion.div>
+        </div>
+      </motion.div>
+    </div>
+  );
+
+  const Footer = () => (
+    <footer className="bg-gray-900 text-white py-16 px-4">
+      <div className="max-w-7xl mx-auto">
+        <div className="grid md:grid-cols-3 gap-12 mb-12">
+          <div>
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-14 h-14 bg-gradient-to-br from-emerald-400 to-emerald-600 rounded-2xl flex items-center justify-center shadow-lg">
+                <Heart className="w-8 h-8 text-white" fill="white" />
+              </div>
+              <div>
+                <h3 className="font-black text-xl">Stella Amoako</h3>
+                <p className="text-sm text-gray-400">Developmental Specialist</p>
+              </div>
+            </div>
+            <p className="text-gray-400 leading-relaxed">
+              Helping young children with developmental delays thrive through compassionate, 
+              evidence based intervention services.
+            </p>
+          </div>
+
+          <div>
+            <h4 className="font-black mb-6 text-lg">Quick Links</h4>
+            <div className="space-y-3">
+              {navigation.map(item => (
+                <button
+                  key={item.id}
+                  onClick={() => setCurrentPage(item.id)}
+                  className="block text-gray-400 hover:text-emerald-400 transition-colors font-medium"
+                >
+                  {item.name}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h4 className="font-black mb-6 text-lg">Contact</h4>
+            <div className="space-y-4">
+              <div className="flex items-center gap-4">
+                <Phone className="w-5 h-5 text-emerald-400" />
+                <a href="tel:053-027-4063" className="text-gray-400 hover:text-emerald-400 transition-colors font-medium">
+                  053 027 4063
+                </a>
+              </div>
+              <div className="flex items-center gap-4">
+                <Mail className="w-5 h-5 text-emerald-400" />
+                <a href="mailto:dwomo28@gmail.com" className="text-gray-400 hover:text-emerald-400 transition-colors break-all font-medium">
+                  dwomo28@gmail.com
+                </a>
+              </div>
+              <div className="flex items-start gap-4">
+                <MapPin className="w-5 h-5 text-emerald-400 mt-1" />
+                <span className="text-gray-400">
+                  Now Serving Ghana<br />
+                  Virtual & In Person
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="border-t border-gray-800 pt-10 text-center">
+          <p className="text-gray-400 mb-3 leading-relaxed">
+            For more information, please contact us. I look forward to working with you!
+          </p>
+          <p className="text-gray-500 text-sm">
+            © {new Date().getFullYear()} Stella Amoako  Developmental Intervention Specialist. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+
+  const renderPage = () => {
+    switch(currentPage) {
+      case 'about': return <AboutPage />;
+      case 'services': return <ServicesPage />;
+      case 'testimonials': return <TestimonialsPage />;
+      case 'why': return <WhyPage />;
+      case 'contact': return <ContactPage />;
+      default: return <HomePage />;
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-amber-50 via-white to-emerald-50">
+      <Header />
+      <main>
+        {renderPage()}
+      </main>
+      <Footer />
+    </div>
+  );
+};
+
+export default StellaWebsite;
